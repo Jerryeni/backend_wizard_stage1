@@ -4,27 +4,30 @@ A RESTful API that analyzes strings, stores computed properties, supports filter
 
 ## Testing the API Endpoints
 
-### Base URL
-```
-http://localhost:8080
-```
+### Base URLs
+**Local Development:** `http://localhost:8080`
+**Production:** `https://backendwizardstage1-production.up.railway.app`
+
+### API Documentation Access
+**Local:** `http://localhost:8080/api-docs`
+**Production:** `https://backendwizardstage1-production.up.railway.app/api-docs`
 
 ### 1. Test Creating Strings
 ```bash
-# Create a simple string
+# Local development (default)
 curl -X POST http://localhost:8080/strings \
   -H "Content-Type: application/json" \
   -d '{"value": "hello world"}'
 
-# Create a palindrome
+# Production API
+curl -X POST https://backendwizardstage1-production.up.railway.app/strings \
+  -H "Content-Type: application/json" \
+  -d '{"value": "hello world"}'
+
+# Create a palindrome (local)
 curl -X POST http://localhost:8080/strings \
   -H "Content-Type: application/json" \
   -d '{"value": "radar"}'
-
-# Create a longer string for testing filters
-curl -X POST http://localhost:8080/strings \
-  -H "Content-Type: application/json" \
-  -d '{"value": "The quick brown fox jumps over the lazy dog"}'
 ```
 
 **Expected Response:**
@@ -177,7 +180,56 @@ curl "http://localhost:8080/strings?min_length=notanumber"
 
 # Test natural language with unsupported query
 curl "http://localhost:8080/strings/filter-by-natural-language?query=unsupported%20query"
+
+# Production API examples
+curl -X POST https://backendwizardstage1-production.up.railway.app/strings \
+  -H "Content-Type: application/json" \
+  -d '{"value": "radar"}'
+
+curl "https://backendwizardstage1-production.up.railway.app/strings?is_palindrome=true"
 ```
+
+## **Testing the Production API**
+
+You can test the live production API at `https://backendwizardstage1-production.up.railway.app` using any of these methods:
+
+### **Interactive Testing (Recommended)**
+- **Swagger UI:** Visit `https://backendwizardstage1-production.up.railway.app/api-docs`
+- **All endpoints ready for testing** with pre-filled examples
+
+### **Curl Commands**
+Replace `localhost:8080` with `backendwizardstage1-production.up.railway.app` in any curl example above:
+```bash
+# Test production API
+curl -X POST https://backendwizardstage1-production.up.railway.app/strings \
+  -H "Content-Type: application/json" \
+  -d '{"value": "test string"}'
+
+curl "https://backendwizardstage1-production.up.railway.app/strings?word_count=1"
+```
+
+### **Browser Testing**
+- Visit `https://backendwizardstage1-production.up.railway.app/strings` to see all stored strings
+- Test filters: `https://backendwizardstage1-production.up.railway.app/strings?is_palindrome=true`
+
+## **Quick Start Testing**
+
+### **Interactive API Documentation**
+The Swagger UI documentation is automatically accessible on both environments:
+
+**🚀 Local Development:**
+- **Documentation:** `http://localhost:8080/api-docs`
+- **Start server:** `go run main.go` (if not running)
+
+**🌐 Production API:**
+- **Documentation:** `https://backendwizardstage1-production.up.railway.app/api-docs`
+- **Always accessible** when the production app is live
+
+### **Testing Endpoints (Both Environments)**
+- **POST /strings** - Create: `{"value": "radar"}`
+- **GET /strings?is_palindrome=true** - Filter palindromes
+- **GET /strings/filter-by-natural-language?query=palindromic strings** - Natural language
+- **DELETE /strings/{value}** - Delete strings
 
 ## Data Types
 
@@ -204,6 +256,7 @@ A complete OpenAPI 3.0 specification is available in [`openapi.yaml`](openapi.ya
 ### Testing with Swagger UI
 
 #### Option 1: Built-in API Documentation (Easiest)
+**For Local Development (Default):**
 1. **Start your API server:**
    ```bash
    go run main.go
@@ -221,6 +274,10 @@ A complete OpenAPI 3.0 specification is available in [`openapi.yaml`](openapi.ya
    - Enter test data in the request body
    - Click "Execute" to send the request
    - View the response below
+
+**For Production API:**
+- Open your browser and go to: `https://backendwizardstage1-production.up.railway.app/api-docs`
+- The Swagger UI will load automatically with your API specification
 
 #### Option 2: Online Swagger Editor
 1. **Start your API server:** `go run main.go`
